@@ -1,0 +1,231 @@
+:root {
+    /* 🌐 نظام الألوان المضيء والزجاج الفاتح المتزن ذو المقروئية العالية */
+    --bg-universe: #e2e8f0;     /* خلفية أساسية غامقة قليلاً لتعطي عمق بصري رائع */
+    --neon-aurora: #0096c7;     /* أزرق فيروزي مشعومتزن للتأثيرات والتوهج */
+    --neon-blue: #03045e;       /* أزرق كحلي داكن ملكي لضمان أعلى وضوح للقراءة */
+    --text-pure: #0f172a;       /* لون النصوص الرئيسية داكن وواضح جداً */
+    --text-dim: #273444;        /* رمادي كحلي غامق ومريح للنصوص التوضيحية داخل الكروت */
+    
+    /* 💎 ميكانيكية الزجاج الكثيف المغطى (Frosted Glass) لمنع تشتيت الكلمات */
+    --card-glass: rgba(255, 255, 255, 0.72);   
+    --border-glass: rgba(0, 150, 199, 0.3);   /* حدود زجاجية فيروزية رقيقة وواضحة */
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    cursor: none !important; /* تفعيل مؤشر الماوس السائل المطوّر */
+}
+
+/* 🌌 دمج خلفية المكتبة مع طبقة داكنة لحماية العيون والنصوص */
+body {
+    background-color: var(--bg-universe);
+    background-image: 
+        linear-gradient(rgba(226, 232, 240, 0.78), rgba(226, 232, 240, 0.78)), 
+        url('images/office.png'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--text-dim);
+    font-family: 'Cairo', sans-serif;
+    margin: 0;
+    line-height: 2;
+    overflow-x: hidden;
+}
+
+/* 🧬 مؤشرات الماوس السائلة المتوهجة بالفيروزي */
+.supreme-cursor {
+    width: 30px; height: 30px;
+    border: 1.5px solid var(--neon-aurora);
+    border-radius: 50%;
+    position: fixed; pointer-events: none; z-index: 10000;
+    transform: translate(-50%, -50%);
+}
+
+.supreme-cursor-dot {
+    width: 6px; height: 6px;
+    background: var(--neon-blue);
+    border-radius: 50%;
+    position: fixed; pointer-events: none; z-index: 10010;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 15px var(--neon-aurora);
+}
+
+body.element-hovered .supreme-cursor {
+    width: 65px; height: 65px;
+    background: rgba(0, 150, 199, 0.08);
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 35px rgba(0, 150, 199, 0.3);
+}
+
+/* 📱 شريط التنقل العلوي الزجاجي الفاخر */
+.main-nav {
+    position: fixed; top: 0; left: 0; width: 100%; height: 80px; z-index: 900;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.3));
+    backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+    border-bottom: 1px solid rgba(0, 150, 199, 0.2);
+}
+
+.nav-container {
+    max-width: 1400px; margin: 0 auto; height: 100%;
+    display: flex; align-items: center; padding: 0 40px;
+    justify-content: space-between; 
+}
+
+.nav-logo-holder { display: flex; align-items: center; gap: 15px; order: 1; }
+
+.main-cyber-logo {
+    height: 48px; width: auto; object-fit: contain;
+    transition: filter 0.4s ease, transform 0.3s ease;
+}
+
+.nav-logo-holder:hover .main-cyber-logo {
+    filter: drop-shadow(0 0 12px var(--neon-aurora)) brightness(1.1);
+    transform: scale(1.05);
+}
+
+.cyber-badge { 
+    font-size: 0.65rem; background: linear-gradient(135deg, var(--neon-blue), var(--neon-aurora)); 
+    color: #fff; padding: 5px 12px; border-radius: 100px; font-weight: 800; 
+    box-shadow: 0 0 15px rgba(0, 150, 199, 0.2); user-select: none;
+}
+
+/* خط تقدم القراءة العلوي */
+.scroll-progress { position: fixed; top: 0; left: 0; width: 0%; height: 3px; background: linear-gradient(90deg, var(--neon-blue), var(--neon-aurora)); z-index: 999; }
+
+/* 🌐 شبكة السايبر والسديم المحيطي التفاعلي */
+.grid-mesh {
+    position: fixed; inset: 0; z-index: -2; pointer-events: none; opacity: 0.04;
+    background-image: linear-gradient(rgba(0, 150, 199, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 150, 199, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+}
+.ambient-nebula {
+    position: fixed; width: 900px; height: 900px;
+    background: radial-gradient(circle, rgba(0, 150, 199, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
+    top: var(--mouse-y, 50%); left: var(--mouse-x, 50%);
+    transform: translate(-50%, -50%); pointer-events: none; z-index: -1;
+    transition: left 0.15s ease-out, top 0.15s ease-out;
+}
+
+/* 🎬 واجهة الهيرو السينمائية المضيئة */
+.hero-section { height: 50vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; text-align: center; }
+.anamorphic-flare { position: absolute; width: 300px; height: 300px; background: var(--neon-aurora); filter: blur(150px); border-radius: 50%; top: 10%; opacity: 0.15; }
+.hospital-tag {
+    background: rgba(0, 150, 199, 0.05); border: 1px solid var(--border-glass);
+    padding: 6px 26px; border-radius: 100px; font-weight: 700; font-size: 0.85rem; color: var(--neon-blue);
+    text-shadow: 0 0 10px rgba(0, 150, 199, 0.2); display: inline-block;
+}
+.main-title { font-size: 4.5rem; font-weight: 900; margin: 25px 0; color: var(--text-pure); background: linear-gradient(to bottom, #03045e 60%, #1e293b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-p { color: var(--text-dim); font-size: 1.2rem; max-width: 600px; margin: 0 auto; font-weight: 700; }
+
+/* 💎 شبكة كروت الـ Bento الفاخرة (تناسق وتطابق كامل بين الكروت) */
+.report-wrapper { max-width: 1300px; margin: 20px auto 120px; padding: 0 30px; }
+.content-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
+
+.med-card {
+    background: var(--card-glass);
+    backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+    border: 1px solid var(--border-glass);
+    padding: 50px; border-radius: 24px; position: relative; overflow: hidden;
+    transform-style: preserve-3d;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.4s, box-shadow 0.4s;
+}
+
+/* الكروت الهجينة المدمجة بالصور أصبحت متناسقة تماماً ومحمية بصرياً */
+.hybrid-card { background-image: var(--card-bg); background-size: cover; background-position: center; }
+
+.card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(241, 245, 249, 0.88) 100%);
+    z-index: 1; transition: background 0.4s ease;
+}
+.med-card:hover .card-overlay {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(241, 245, 249, 0.82) 100%);
+}
+
+.card-content { position: relative; z-index: 2; transform: translateZ(40px); color: var(--text-pure); }
+.card-content p { color: var(--text-dim); font-weight: 700; font-size: 1.05rem; }
+
+/* تفاعل الكروت اللمسي ثلاثي الأبعاد */
+.med-card:hover {
+    border-color: rgba(0, 150, 199, 0.6);
+    box-shadow: 0 30px 60px rgba(15, 23, 42, 0.12), 0 0 30px rgba(0, 150, 199, 0.2);
+}
+
+.card-glow {
+    position: absolute; inset: 0; background: radial-gradient(circle 250px at var(--card-x, 50%) var(--card-y, 50%), rgba(0, 150, 199, 0.15), transparent 80%);
+    opacity: 0; transition: opacity 0.4s; pointer-events: none; z-index: 2;
+}
+.med-card:hover .card-glow { opacity: 1; }
+
+.med-card h3 { 
+    margin: 0; color: var(--text-pure); font-size: 1.4rem; font-weight: 800;
+    transition: text-shadow 0.4s ease, color 0.4s ease;
+}
+.med-card:hover h3 {
+    color: var(--neon-aurora); text-shadow: 0 0 10px rgba(0, 150, 199, 0.2);
+}
+
+.full-width { grid-column: span 2; }
+.card-header { display: flex; align-items: center; gap: 20px; margin-bottom: 30px; }
+.icon-box {
+    width: 50px; height: 50px; background: rgba(0, 150, 199, 0.06); border: 1px solid var(--border-glass);
+    display: flex; align-items: center; justify-content: center; border-radius: 16px; font-size: 1.4rem;
+}
+
+.highlight-card { border-right: 4px solid var(--neon-blue); }
+
+/* ==========================================================================
+   🎮 تنسيقات تذييل الصفحة وميكانيكية لمعان Spy Master الخاصة 
+   ========================================================================== */
+.spy-footer { text-align: center; margin-top: 140px; border-top: 1px solid rgba(0, 150, 199, 0.2); padding-top: 80px; }
+.final-thanks { font-size: 1.35rem; color: var(--text-pure); max-width: 700px; margin: 0 auto 40px; font-weight: 800; }
+.signed-by { 
+    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; letter-spacing: 5px; 
+    color: var(--neon-aurora); font-weight: 800; text-shadow: 0 0 10px rgba(0, 150, 199, 0.2);
+    display: block; margin-bottom: 25px;
+}
+
+/* ⚡ زر طلب المواقع المستطيل الفخم الدائري */
+.pro-button {
+    display: inline-block; background: linear-gradient(135deg, var(--neon-blue) 0%, #0077b6 100%); 
+    color: #ffffff; text-decoration: none; padding: 22px 50px; border-radius: 100px; 
+    font-weight: 600; font-size: 1.1rem; border: none;
+    box-shadow: 0 15px 35px rgba(3, 4, 94, 0.3); 
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease;
+}
+.pro-button:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 20px 45px rgba(3, 4, 94, 0.5), 0 0 20px rgba(0, 150, 199, 0.2); 
+}
+
+/* ✨ كلاس اللمعان المستقل والخاص بـ Spy Master بداخل المستطيل */
+.shiny-spy-master {
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 900; font-size: 1.3rem;
+    margin-right: 8px; display: inline-block; color: #ffffff;
+    background: linear-gradient(120deg, #ffffff 30%, var(--neon-aurora) 50%, #ffffff 70%);
+    background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: spyGlowShine 3s linear infinite; text-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+    transition: all 0.4s ease;
+}
+
+.pro-button:hover .shiny-spy-master {
+    filter: drop-shadow(0 0 15px var(--neon-aurora)) brightness(1.3);
+    transform: scale(1.05);
+}
+
+/* 🔄 أنيميشن محرك موجة اللمعان المتنقلة خلف الأحرف */
+@keyframes spyGlowShine {
+    0% { background-position: 200% center; }
+    100% { background-position: -200% center; }
+}
+
+/* تأثير الظهور التدريجي السلس للأنيميشن عند الاسكرول */
+.animate-fade { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+.animate-fade.is-visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 992px) {
+    .content-grid { grid-template-columns: 1fr; gap: 30px; }
+    .full-width { grid-column: span 1; }
+    .main-title { font-size: 2.8rem; }
+    .nav-container { padding: 0 20px; }
+}
